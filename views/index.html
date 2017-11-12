@@ -9,11 +9,18 @@
     <meta content="https://www.shaboodi.com" property="og:url"/>
     <link rel="stylesheet" href="stylesheets/style.css"/>
     <link rel="stylesheet" href="stylesheets/font-awesome.css"/>
+    <script src="js/particles.min.js"></script>
+    <script>
+        particlesJS.load('particles-js', 'snow-particles.json', function() {
+        console.log('particles.js config loaded');
+    });</script>
 </head>
 
 <body>
     <div class="page" id="home">
-        <div id="upper"></div>
+        <div id="upper">
+            <span id="particles-js"></span>
+        </div>
         <div id="lower">
             <h1>Gal Shaboodi</h1>
             <h2>Software Engineer</h2>
