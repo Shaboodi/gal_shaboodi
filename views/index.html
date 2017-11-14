@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html>
-
+<!--       ______      __   _____ __          __                    ___     -->
+<!--      / ____/___ _/ /  / ___// /_  ____ _/ /_  ____  ____  ____/ (_)    -->
+<!--     / / __/ __ `/ /   \__ \/ __ \/ __ `/ __ \/ __ \/ __ \/ __  / /     -->
+<!--    / /_/ / /_/ / /   ___/ / / / / /_/ / /_/ / /_/ / /_/ / /_/ / /      -->
+<!--    \____/\__,_/_/   /____/_/ /_/\__,_/_.___/\____/\____/\__,_/_/       -->
 <head>
     <meta charset="utf-8">
     <title>Gal Shaboodi</title>
@@ -11,10 +15,12 @@
     <link rel="stylesheet" href="stylesheets/font-awesome.css"/>
     <script src="js/particles.min.js"></script>
     <script>
-        particlesJS.load('particles-js', 'snow-particles.json', function() {
+        var array = ['snow-particles.json', 'network-particles.json'];
+        var randomNumber = Math.floor(Math.random()*array.length);
+        particlesJS.load('particles-js', array[randomNumber], function() {
         console.log('particles.js config loaded');
-    });</script>
-
+    });
+    </script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-109612141-1"></script>
     <script>
@@ -23,7 +29,6 @@
         gtag('js', new Date());
         gtag('config', 'UA-109612141-1');
     </script>
-
 </head>
 
 <body>
