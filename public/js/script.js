@@ -25,12 +25,9 @@ var trackOutboundLink = function(url, isEmail) {
         gtag('event', 'click', {
             'event_category': 'outbound',
             'event_label': url,
-            'transport_type': 'beacon',
-            'event_callback': function() {
-                window.open(url, '', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=500,height=300');
-                return false;
-            }
+            'transport_type': 'beacon'
         });
+        window.open(url, '', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=500,height=300');
     } else {
         gtag('event', 'click', {
             'event_category': 'outbound',
