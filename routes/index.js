@@ -7,4 +7,8 @@ router.get('/', function(req, res, next) {
     res.sendFile(path.join(__dirname + '/../views/index.html'));
 });
 
+router.get('/health_check', function(req, res, next) {
+    res.status(200).send("healthy");
+});
+
 module.exports = router;
