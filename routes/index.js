@@ -8,7 +8,7 @@ router.get('/', function(req, res, next) {
 });
 
 router.get('/health_check', function(req, res, next) {
-    res.status(200).send("healthy");
+    res.status(200).send();
 });
 
 module.exports = router;
