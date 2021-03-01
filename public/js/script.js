@@ -27,7 +27,7 @@ var trackOutboundLink = function(url, isEmail) {
             'event_label': url,
             'transport_type': 'beacon'
         });
-        window.open(url, '', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=500,height=300');
+        window.open(url, '', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=500,height=600');
     } else {
         gtag('event', 'click', {
             'event_category': 'outbound',
