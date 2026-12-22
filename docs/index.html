@@ -1,49 +1,58 @@
-<!DOCTYPE html>
-<html>
-<!--       ______      __   _____ __          __                    ___     -->
-<!--      / ____/___ _/ /  / ___// /_  ____ _/ /_  ____  ____  ____/ (_)    -->
-<!--     / / __/ __ `/ /   \__ \/ __ \/ __ `/ __ \/ __ \/ __ \/ __  / /     -->
-<!--    / /_/ / /_/ / /   ___/ / / / / /_/ / /_/ / /_/ / /_/ / /_/ / /      -->
-<!--    \____/\__,_/_/   /____/_/ /_/\__,_/_.___/\____/\____/\__,_/_/       -->
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Gal Shaboodi</title>
-    <meta content="Gal Shaboodi" property="og:site_name"/>
-    <meta content="https://www.shaboodi.com" property="og:url"/>
-    <meta content="Gal Shaboodi" property="og:title"/>
-    <meta content="Gal Shaboodi, Big Data Software Engineer" property="og:description">
-    <meta content="website" property="og:type"/>
-    <meta content="Gal Shaboodi, Big Data Software Engineer" name="description">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="google-site-verification" content="XEcD1s4oH6K8rVh-v1e9qqVCSQGRt7Nl6TDUsWqnA8w" />
-    <link rel="stylesheet" href="stylesheets/style.css"/>
-    <link rel="stylesheet" href="stylesheets/font-awesome.css"/>
-    <script src="js/particles.min.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-109612141-1"></script>
-    <script src="js/script.js"></script>
+  <meta charset="utf-8">
+  <title>Gal Shaboodi · Engineering Leader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gal Shaboodi. Engineering Leader · Data Platforms, Distributed Systems &amp; Applied AI.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="google-site-verification" content="XEcD1s4oH6K8rVh-v1e9qqVCSQGRt7Nl6TDUsWqnA8w">
+  <link rel="canonical" href="https://www.shaboodi.com/">
 
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Gal Shaboodi">
+  <meta property="og:title" content="Gal Shaboodi">
+  <meta property="og:description" content="Engineering Leader · Data Platforms, Distributed Systems &amp; Applied AI">
+  <meta property="og:url" content="https://www.shaboodi.com/">
+  <meta property="og:image" content="https://www.shaboodi.com/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An eye drawn in white dots on black, with one green dot in the middle">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="preload" href="fonts/doto-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gal Shaboodi",
+    "jobTitle": "Engineering Leader",
+    "knowsAbout": ["Data platforms", "Distributed systems", "Applied AI"],
+    "url": "https://www.shaboodi.com/",
+    "sameAs": ["https://www.linkedin.com/in/shaboodi", "https://github.com/Shaboodi"]
+  }
+  </script>
 </head>
-
 <body>
-    <div class="page" id="home">
-        <div id="upper">
-            <span id="particles-js"></span>
-        </div>
-        <div id="lower">
-            <h1>Gal Shaboodi</h1>
-            <h2>Software Engineer</h2>
-            <ul>
-                <li><a class="nav-icon" href="https://www.facebook.com/shaboodi" title="Facebook" onclick="trackOutboundLink('https://www.facebook.com/shaboodi', false);"><i class="fa fa-facebook"></i></a></li>
-                <li><a class="nav-icon" href="https://www.linkedin.com/in/shaboodi" title="LinkedIn" onclick="trackOutboundLink('https://www.linkedin.com/in/shaboodi', false);"><i class="fa fa-linkedin"></i></a></li>
-                <li><a class="nav-icon" href="https://stackoverflow.com/users/6780399/gal-shaboodi" title="Stack Overflow" onclick="trackOutboundLink('https://stackoverflow.com/users/6780399/gal-shaboodi', false);"><i class="fa fa-stack-overflow"></i></a></li>
-                <li><a class="nav-icon" href="https://github.com/shaboodi" title="Github" onclick="trackOutboundLink('https://github.com/shaboodi', false);"><i class="fa fa-github"></i></a></li>
-                <li><a class="nav-icon" href="" onclick="trackOutboundLink('https://mailhide.io/e/UN0LDktk', true);" title="Email"><i class="fa fa-inbox"></i></a></li>
-<!--                <li><a class="nav-icon" href="http://www.israelcryptoguide.com" title="Crypto" onclick="trackOutboundLink('http://www.israelcryptoguide.com', false);"><i class="fa fa-btc"></i></a></li>-->
-            </ul>
-        </div>
-        <img id="avatar" src="images/gs.svg" alt="Gal Shaboodi" />
+  <canvas id="field" aria-hidden="true"></canvas>
+  <main class="page">
+    <div class="stage" id="stage"></div>
+    <div class="who">
+      <h1>Gal Shaboodi</h1>
+      <p class="line" id="words"><button type="button" data-show="leader">Engineering Leader</button> · <button type="button" data-show="data">Data Platforms</button>, <button type="button" data-show="systems">Distributed Systems</button> &amp; <button type="button" data-show="ai">Applied AI</button></p>
+      <p class="note" id="note">Same dots, different arrangement.</p>
     </div>
+    <nav aria-label="Contact">
+      <a href="https://mailhide.io/e/UN0LDktk" data-contact="email">Email</a>
+      <a href="https://www.linkedin.com/in/shaboodi" data-contact="linkedin" rel="me">LinkedIn</a>
+      <a href="https://github.com/Shaboodi" data-contact="github" rel="me">GitHub</a>
+    </nav>
+  </main>
 </body>
-
 </html>
