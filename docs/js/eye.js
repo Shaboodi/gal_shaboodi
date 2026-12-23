@@ -61,6 +61,7 @@ export function createEye() {
     if (!g) throw new Error('no WebGL');
     const pictures = await Promise.all(PICTURES.map(async (name) => {
       const picture = new Image();
+      picture.crossOrigin = 'anonymous'; // WebGL needs it where the files come from another address
       picture.src = `eye/${name}.webp`;
       await picture.decode();
       return picture;
