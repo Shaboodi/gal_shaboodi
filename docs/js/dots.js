@@ -446,7 +446,7 @@ export function createField({ canvas, stage, onNodes = () => {}, onTouch = () =>
     draw();
   }
 
-  let frame = 0, last = 0;
+  let frame = 0, last = 0, resting = false;
   function loop(time) {
     frame = requestAnimationFrame(loop);
     let left = clamp((time - last) / 1000, 0, 0.6);
@@ -458,8 +458,16 @@ export function createField({ canvas, stage, onNodes = () => {}, onTouch = () =>
   function run() {
     cancelAnimationFrame(frame);
     if (calm.matches) return settle();
+    if (resting) return;
     last = performance.now();
     frame = requestAnimationFrame(loop);
+  }
+
+  // Nobody sees the dots, so they stop using the processor.
+  function rest(on) {
+    if (on === resting) return;
+    resting = on;
+    run();
   }
 
   function show(name) {
@@ -494,5 +502,5 @@ export function createField({ canvas, stage, onNodes = () => {}, onTouch = () =>
   }).observe(stage);
   calm.addEventListener('change', run);
 
-  return { show, get calm() { return calm.matches; } };
+  return { show, rest, get showing() { return Object.keys(arrangements).find((name) => arrangements[name] === current); }, get calm() { return calm.matches; } };
 }
