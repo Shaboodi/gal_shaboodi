@@ -46,6 +46,7 @@ export function createField({ canvas, stage, onNodes = () => {}, onTouch = () =>
   let W = 0, H = 0, small = false, count = 0, radius = 1, sprite;
   const area = { x: 0, y: 0, w: 0, h: 0, cx: 0, cy: 0, inner: 0 }; // the part of the page that belongs to the dots
   const pointer = { x: 0, y: 0, at: -99 };
+  const tilt = { x: 0, y: 0, at: -99 }; // how the phone is held, for the eye
   let now = 0, since = 0, current = null;
   const touched = (seconds) => now - pointer.at < seconds;
 
@@ -308,6 +309,9 @@ export function createField({ canvas, stage, onNodes = () => {}, onTouch = () =>
         if (touched(3)) {
           gaze.toX = clamp((pointer.x - area.cx) / (area.w * 0.34), -1, 1);
           gaze.toY = clamp((pointer.y - area.cy) / (area.h * 0.5), -1, 1);
+        } else if (now - tilt.at < 3) {
+          gaze.toX = clamp(tilt.x, -1, 1);
+          gaze.toY = clamp(-tilt.y, -1, 1);
         } else if (now > gaze.next) {
           gaze.next = now + 0.9 + Math.random() * 2;
           gaze.toX = Math.random() * 1.7 - 0.85;
@@ -502,5 +506,7 @@ export function createField({ canvas, stage, onNodes = () => {}, onTouch = () =>
   }).observe(stage);
   calm.addEventListener('change', run);
 
-  return { show, rest, get showing() { return Object.keys(arrangements).find((name) => arrangements[name] === current); }, get calm() { return calm.matches; } };
+  const look = (x, y) => Object.assign(tilt, { x, y, at: now });
+
+  return { show, rest, look, get showing() { return Object.keys(arrangements).find((name) => arrangements[name] === current); }, get calm() { return calm.matches; } };
 }

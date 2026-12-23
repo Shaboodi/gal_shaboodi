@@ -1,55 +1,60 @@
-// Four films, one for every word. The dots stay on screen until a film can really play,
-// so a slow connection, a blocked autoplay or a missing file costs nothing: the dots go on.
+// One moving picture for every word: films, and an eye that is alive. The dots stay on screen
+// until a picture can really play, so a slow connection, a blocked autoplay or a missing file
+// costs nothing: the dots go on.
 
 const FADE = 900; // the same as in site.css
 const link = navigator.connection || {};
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const size = matchMedia('(min-width: 901px)').matches ? 'large' : 'small';
 
-export function createFilms({ box, names, onChange }) {
-  const films = {};
+function createFilm(name) {
+  const node = document.createElement('video');
+  Object.assign(node, { muted: true, loop: true, playsInline: true, disablePictureInPicture: true, preload: 'none' });
+  node.setAttribute('playsinline', '');
+  const load = () => {
+    if (node.src) return;
+    node.preload = 'auto';
+    node.src = `film/${name}-${size}.mp4`;
+  };
+  return {
+    node,
+    load,
+    play() { load(); return node.play(); },
+    pause() { node.pause(); },
+    rewind() { if (node.readyState) node.currentTime = 0; },
+  };
+}
+
+// others: pictures that are not films, by name, with the same five things
+export function createFilms({ box, names, others, onChange }) {
+  const films = Object.fromEntries(names.map((name) => [name, others[name] || createFilm(name)]));
+  for (const film of Object.values(films)) box.append(film.node);
   let wanted, playing = null;
 
-  for (const name of names) {
-    const film = document.createElement('video');
-    Object.assign(film, { muted: true, loop: true, playsInline: true, disablePictureInPicture: true, preload: 'none' });
-    film.setAttribute('playsinline', '');
-    box.append(film);
-    films[name] = film;
-  }
-
   const allowed = () => !calm.matches && !link.saveData && !/2g|3g/.test(link.effectiveType || '');
-
-  function load(name) {
-    if (films[name].src) return;
-    films[name].preload = 'auto';
-    films[name].src = `film/${name}-${size}.mp4`;
-  }
 
   function put(name) { // null brings the dots back
     if (name === playing) return;
     playing = name;
     for (const [other, film] of Object.entries(films)) {
-      film.classList.toggle('on', other === name);
+      film.node.classList.toggle('on', other === name);
       if (other !== name) setTimeout(() => { if (playing !== other && wanted !== other) film.pause(); }, FADE);
     }
     onChange(name);
   }
 
-  // Shows a film as soon as it plays, and only then starts to download the one after it.
+  // Shows a picture as soon as it plays, and only then starts to download the one after it.
   function show(name, following) {
     wanted = name;
     if (!allowed()) return put(null);
-    load(name);
-    const film = films[name];
-    if (playing !== name && film.readyState) film.currentTime = 0;
+    if (playing !== name) films[name].rewind();
     const late = setTimeout(() => { if (wanted === name) put(null); }, 250);
-    film.play().then(() => {
+    films[name].play().then(() => {
       clearTimeout(late);
       if (wanted !== name) return;
       put(name);
-      load(following);
-    }, () => {});
+      films[following].load();
+    }).catch(() => {});
   }
 
   return { show, get playing() { return playing; } };

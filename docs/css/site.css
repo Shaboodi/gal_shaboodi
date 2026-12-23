@@ -57,7 +57,7 @@ body {
   mask-composite: intersect;
 }
 
-.films video {
+.films > * {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -67,7 +67,7 @@ body {
   transition: opacity .9s;
 }
 
-.films video.on { opacity: 1; }
+.films .on { opacity: 1; }
 
 .page {
   position: relative;
@@ -143,6 +143,14 @@ h1 {
 }
 
 .who button[aria-pressed="true"]::after { transform: none; }
+
+/* The caption can ask for a tap; it does not move the line. */
+.note button {
+  margin: -10px 0;
+  color: var(--soft);
+  text-decoration: underline 1px var(--accent);
+  text-underline-offset: 5px;
+}
 
 /* On its own, the line fills up until the next arrangement. */
 .touring .who button[aria-pressed="true"]::after { animation: fill var(--stay) linear; }
