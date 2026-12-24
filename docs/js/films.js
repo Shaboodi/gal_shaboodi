@@ -5,7 +5,7 @@
 const FADE = 900; // the same as in site.css
 const link = navigator.connection || {};
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const size = matchMedia('(min-width: 901px)').matches ? 'large' : 'small';
+const size = innerWidth * (devicePixelRatio || 1) > 1000 ? 'large' : 'small'; // real pixels, so most phones get the large one too
 
 function createFilm(name) {
   const node = document.createElement('video');
