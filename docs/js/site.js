@@ -11,10 +11,10 @@ const notes = {
   ai: 'Move. It looks back.',
 };
 const order = Object.keys(notes);
+const stay = { leader: 6, data: 6, systems: 8, ai: 7 }; // seconds; systems needs eight to tell its whole story
 
 const words = [...document.querySelectorAll('[data-show]')];
 const note = document.getElementById('note');
-const stay = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stay')) * 1000;
 
 let showing, timer, fading, lastTouch = 0;
 
@@ -76,12 +76,13 @@ function caption(name) {
 
 function show(name, byHand) {
   showing = name;
+  document.documentElement.style.setProperty('--stay', `${stay[name]}s`); // the line under the word fills in this time
   touring(!byHand);
   for (const word of words) word.setAttribute('aria-pressed', word.dataset.show === name);
   caption(name);
   if (!(films.playing && name === field.showing)) field.show(name);
   films.show(name, after(name));
-  next(byHand ? 20000 : stay);
+  next(byHand ? 20000 : stay[name] * 1000);
 }
 
 function touring(on) {

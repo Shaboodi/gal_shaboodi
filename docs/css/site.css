@@ -19,7 +19,7 @@
   --soft: #b9b8b2;
   --dim: #94938e;
   --accent: #b6f24a;
-  --stay: 9s; /* how long each arrangement stays, js/site.js reads it */
+  --stay: 7s; /* how long a word stays; js/site.js sets it for each one */
 }
 
 * { box-sizing: border-box; }
